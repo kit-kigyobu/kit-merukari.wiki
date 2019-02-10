@@ -7,6 +7,6 @@
 
 
 ## 良くあるエラー
-* sqlite3がインストールできない
+* sqlite3がインストールできない　　
 原因：2019年2月4日にsqlite3が1.4.0にアップデートされたので、エラる。　　
 解決：https://qiita.com/shita_fontaine/items/aa3f762d7afa20c5d42a　　
