@@ -1,1 +1,1 @@
-Welcome to the kit-merukari wiki!
+下のメニューから調べたい項目を選んでね
