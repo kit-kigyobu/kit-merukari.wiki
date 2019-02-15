@@ -39,14 +39,14 @@ EX) Desktop, Documents
 ```Everything up-to-date```
 
 #### 学校で行うためには以下の設定が必要な場合がある。  
-#####学校→自宅  
+##### 学校→自宅  
 ```
 [git bash]  
 git config --global http.proxy http://proxy.cis.kit.ac.jp:8080  
 git config --global https.proxy https://proxy.cis.kit.ac.jp:8080  
 ```
   
-#####自宅←学校  
+##### 自宅←学校  
 ```
 [git bash]  
 git config --global --unset http.proxy  
