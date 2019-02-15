@@ -1,2 +1,2 @@
-環境構築
-1. [gitのcheckout](https://github.com/kit-kigyobu/kit-merukari/wiki/git%E3%81%AEcheckout)
+1. [環境構築](https://github.com/kit-kigyobu/kit-merukari/wiki/%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89)
+1. [基盤開発]()
