@@ -1,0 +1,1 @@
+[[enumとi18nとselectボックス]]
