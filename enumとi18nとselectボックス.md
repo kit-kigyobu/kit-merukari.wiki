@@ -90,3 +90,27 @@ HTML↓
 これで、英語の表示、送信は数字となる。
 
 ### 日本語で表示したい
+i18nという機能を使って、英語を日本語表記にする。  
+これは、enum以外でのいろいろ使用できるので、覚えておくと役に立つ。  
+まず、enumの日本語を定義する。  
+\config\locales\ja.yml  
+```
+ja:
+  enums:
+    user:
+      sex_type:
+        man: 男
+        woman: 女
+        none: その他
+```
+↑インデントの位置も重要なので、勝手にtabとかしない  
+
+ためしに`rails console`でsex_typeのi18nを確認してみよう。
+```
+$ rails console
+Loading development environment (Rails 5.2.2)
+irb(main):001:0> User.sex_types_i18n
+=> {"man"=>"男", "woman"=>”女”, "none"=>"その他"}
+```
+keyはそのままで、valueが日本語となる。（0,1,2は調べることができない！）
+
