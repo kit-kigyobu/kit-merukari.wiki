@@ -140,6 +140,15 @@ User.sex_types.map { |key, value| [I18n.t("enums.user.sex_type.#{key}"), value] 
   <%= submit_tag("send") %>
 <% end %>
 ```
+```
+<form action="/chats/12/send_chat" accept-charset="UTF-8" method="post">
+  <select name="chat_type" id="chat_type" class="select-default">
+    <option value="1">男</option>
+    <option value="2">女</option>
+    <option value="3">その他</option></select>
+  <input type="submit" name="commit" value="send" data-disable-with="send">
+</form>
+```
 
 ___
 
