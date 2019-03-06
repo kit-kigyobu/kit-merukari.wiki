@@ -1,9 +1,11 @@
-rubyにはenumという概念がなく、railsで追加されたenumを使うほかない。
-javaやC言語のenumは、ソースコード全体で使用されるのに対し、
-railsのenumはModelの一つのメソッドのように取り扱われる。
-（ソースコード全体では使用しない）
-  
-### enumの定義方法
+rubyにはenumという概念がなく、railsで追加されたenumを使うほかない。  
+javaやC言語のenumは、ソースコード全体で使用されるのに対し、  
+railsのenumはModelの一つのメソッドのように取り扱われる。  
+（ソースコード全体では使用しない）  
+___
+
+### 1.enumの定義方法  
+
 例えば以下のようなテーブルを作りたいとする。
 ```
 User (
@@ -12,6 +14,7 @@ User (
  sex : ここに性別（男・女・その他）をつくりたい。
 )
 ```
+
 この場合、`sex`にenumはrailsでは使用できないのでintegerを使用する。
 ```
 User (
@@ -20,6 +23,7 @@ User (
  sex : integer
 )
 ```
+
 このテーブルを用意した後、`rails db:migrate`して  
 モデルUser.rbの中にenumを追加する。
 ```
@@ -27,6 +31,8 @@ class Chat < ApplicationRecord
     enum sex_type: {man:0, woman:1, none:2}
 end
 ```
+
+
 これで、sex_typeというenumが定義できた。（sexカラムとはなにもつながっていない）  
 ためしに`rails console`でsex_typeを確認してみよう。
 ```
@@ -36,7 +42,8 @@ irb(main):001:0> User.sex_types
 => {"man"=>0, "woman"=>1, "none"=>2}
 ```
 
-### enumを使って、select_tagを使う
+___
+### 2.enumを使って、select_tagを使う
 select_tagは、セレクトボックスを表示するrailsの機能である。  
 以下のようにして、viewに実装することができる。  
   
@@ -89,7 +96,8 @@ HTML↓
 ```
 これで、英語の表示、送信は数字となる。
 
-### 日本語で表示したい
+___
+### 3.日本語で表示したい
 i18nという機能を使って、英語を日本語表記にする。  
 これは、enum以外でのいろいろ使用できるので、覚えておくと役に立つ。  
 まず、enumの日本語を定義する。  
@@ -114,3 +122,29 @@ irb(main):001:0> User.sex_types_i18n
 ```
 keyはそのままで、valueが日本語となる。（0,1,2は調べることができない！）
 
+そこで、ruby関数mapと、i18n搭載のt関数（日本語変換）を上手に駆使して  
+以下のように、keyだけが日本語になるようにする。  
+```
+User.sex_types.map { |key, value| [I18n.t("enums.user.sex_type.#{key}"), value] }
+=> {"男"=>0, "女"=>1, "その他"=>2}
+```
+これで、select_tagはOK！！
+```
+<%= form_tag("/users/#{@id}/new") do %>
+
+  <%= select_tag("sex_type",
+    options_for_select(User.sex_types.map { |key, value| [I18n.t("enums.user.sex_type.#{key}"), value] }),
+    {class: "select-default"})
+  %>
+
+  <%= submit_tag("send") %>
+<% end %>
+```
+
+___
+
+## 参考サイト
+* [railsのenumとは？](https://qiita.com/katsu105/items/b8de8c12b80cb1a92ed8)
+* [i18nの設定方法](https://kimuraysp.hatenablog.com/entry/2016/05/19/233144)
+* [i18nとselect_tag](https://morizyun.github.io/ruby/rails-function-enum-select-tag.html)
+* [i18nとt関数](https://morizyun.github.io/ruby/rails-function-enum-select-tag.html)
